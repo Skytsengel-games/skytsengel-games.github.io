@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Cathedral: Tower Defense · Skytsengel Games</title>
+  <meta name="description" content="Defend the last cathedral: holy towers, synergies and bosses from the Abyss. A tower defense and auto chess game for Android.">
+  <link rel="icon" href="img/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="langs" aria-label="Language">
+    <a href="#en" data-lang="en">English</a>
+    <a href="#es" data-lang="es">Español</a>
+    <a href="#pt" data-lang="pt">Português</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="icon" src="img/icon.png" alt="" width="96" height="96">
+      <h1>Last Cathedral:<br>Tower Defense</h1>
+      <p class="tagline" data-t="tagline">Defend the last cathedral.</p>
+    </div>
+  </header>
+
+  <main>
+    <div data-block="en">
+      <p>The earth has split open and an endless night has fallen. You are Aldric, the last Warden of the Order. Cathedral after cathedral, hold back the demons pouring out of the rift.</p>
+      <p>Last Cathedral blends tower defense and auto chess: buy holy towers, merge them to 2, 3 and 4 stars, combine their synergies and face 30 levels with minibosses and zone bosses. In English, Spanish and Portuguese.</p>
+      <span class="soon">Coming soon to Google Play</span>
+    </div>
+    <div data-block="es" hidden>
+      <p>La tierra se ha abierto y cae una noche sin fin. Eres Aldric, el último Custodio de la Orden. Catedral a catedral, contén a los demonios que salen de la grieta.</p>
+      <p>Last Cathedral mezcla tower defense y auto chess: compra torres santas, evoluciónalas a 2, 3 y 4 estrellas, combina sus sinergias y supera 30 niveles con minijefes y jefes de zona. En español, inglés y portugués.</p>
+      <span class="soon">Próximamente en Google Play</span>
+    </div>
+    <div data-block="pt" hidden>
+      <p>A terra se abriu e caiu uma noite sem fim. Você é Aldric, o último Guardião da Ordem. Catedral após catedral, contenha os demônios que saem da fenda.</p>
+      <p>Last Cathedral mistura tower defense e auto chess: compre torres santas, evolua-as a 2, 3 e 4 estrelas, combine suas sinergias e supere 30 níveis com minichefes e chefes de zona. Em português, inglês e espanhol.</p>
+      <span class="soon">Em breve no Google Play</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Skytsengel Games</span>
+    <a href="privacy.html" data-t="privacy">Privacy Policy</a>
+    <a href="mailto:skytsengel.games@gmail.com">skytsengel.games@gmail.com</a>
+  </footer>
+
+  <script>
+    // Idioma: el del enlace elegido (#es, #pt, #en) o, si no, el del navegador.
+    const TEXTS = {
+      en: { tagline: 'Defend the last cathedral.', privacy: 'Privacy Policy' },
+      es: { tagline: 'Defiende la última catedral.', privacy: 'Política de privacidad' },
+      pt: { tagline: 'Defenda a última catedral.', privacy: 'Política de privacidade' },
+    };
+    function pick() {
+      const hash = location.hash.slice(1);
+      if (TEXTS[hash]) return hash;
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return TEXTS[nav] ? nav : 'en';
+    }
+    function apply() {
+      const lang = pick();
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-block]').forEach((el) => { el.hidden = el.dataset.block !== lang; });
+      document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = TEXTS[lang][el.dataset.t]; });
+      document.querySelectorAll('[data-lang]').forEach((el) => el.setAttribute('aria-current', String(el.dataset.lang === lang)));
+      document.querySelector('a[href="privacy.html"]').href = 'privacy.html#' + lang;
+    }
+    window.addEventListener('hashchange', apply);
+    apply();
+  </script>
+</body>
+</html>
