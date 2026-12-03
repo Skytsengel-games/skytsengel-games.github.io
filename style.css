@@ -56,7 +56,8 @@ h3 { color: var(--gold); font-size: 19px; margin: 28px 0 4px; }
 .howto ul { padding-left: 20px; }
 .howto li { margin: 10px 0; }
 .howto strong { color: var(--gold-light); }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 32px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; margin-top: 32px; }
+@media (max-width: 480px) { .shots { grid-template-columns: 1fr; max-width: 320px; } }
 .shots img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 15px; }
 footer a { margin: 0 8px; }
