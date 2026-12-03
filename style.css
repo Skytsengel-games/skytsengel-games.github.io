@@ -45,6 +45,12 @@ main p, main li { max-width: 68ch; }
 h2 { color: var(--gold-light); font-size: 26px; margin: 40px 0 8px; }
 h3 { color: var(--gold); font-size: 19px; margin: 28px 0 4px; }
 .soon { display: inline-block; margin-top: 16px; padding: 10px 18px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); }
+.testers { margin-top: 40px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.testers h2 { margin-top: 0; color: var(--gold); }
+.testers ol { padding-left: 22px; }
+.testers li { margin: 12px 0; }
+.testers .step { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--bg); font-weight: 700; text-decoration: none; }
+.testers .note { color: var(--muted); font-size: 15px; margin-bottom: 0; }
 footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 15px; }
 footer a { margin: 0 8px; }
 
