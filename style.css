@@ -47,6 +47,7 @@ h3 { color: var(--gold); font-size: 19px; margin: 28px 0 4px; }
 .soon { display: inline-block; margin-top: 16px; padding: 10px 18px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); }
 .testers { margin-top: 40px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .testers h2 { margin-top: 0; color: var(--gold); }
+.testers .inapp { padding: 10px 14px; border-left: 3px solid var(--gold); background: rgba(240, 189, 69, 0.08); font-size: 15px; }
 .testers ol { padding-left: 22px; }
 .testers li { margin: 12px 0; }
 .testers .step { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--bg); font-weight: 700; text-decoration: none; }
